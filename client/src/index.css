@@ -1,0 +1,613 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* MGS Specific Colors */
+  --color-mgs-bg: #0d1a0d;
+  --color-mgs-green: #25e2cd;
+  --color-mgs-dim: #135850;
+  --color-mgs-alert: #ff3333;
+  --color-mgs-scanline: rgba(0, 0, 0, 0.5);
+  
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+:root {
+  /* MGS Color Palette Mapped to Standard Tokens */
+  --background: hsl(120 33% 8%);  /* #0d1a0d */
+  --foreground: hsl(173 76% 51%); /* #25e2cd */
+  
+  --card: hsl(120 33% 8%);
+  --card-foreground: hsl(173 76% 51%);
+  
+  --popover: hsl(120 33% 8%);
+  --popover-foreground: hsl(173 76% 51%);
+  
+  --primary: hsl(173 76% 51%);
+  --primary-foreground: hsl(120 33% 5%);
+  
+  --secondary: hsl(173 65% 21%); /* #135850 */
+  --secondary-foreground: hsl(173 76% 51%);
+  
+  --muted: hsl(173 65% 21%);
+  --muted-foreground: hsl(173 76% 51%);
+  
+  --accent: hsl(173 76% 51%);
+  --accent-foreground: hsl(120 33% 5%);
+  
+  --destructive: hsl(0 100% 60%); /* #ff3333 */
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(173 65% 21%);
+  --input: hsl(173 65% 21%);
+  --ring: hsl(173 76% 51%);
+  
+  --radius: 0px; /* Brutalist/Tech look */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  /* Custom cursor only on non-touch devices */
+  @media (pointer: fine) {
+    * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2325e2cd' stroke-width='1.5' opacity='0.9'/%3E%3Ccircle cx='16' cy='16' r='3' fill='none' stroke='%2325e2cd' stroke-width='1'/%3E%3Cline x1='16' y1='2' x2='16' y2='10' stroke='%2325e2cd' stroke-width='1.5'/%3E%3Cline x1='16' y1='22' x2='16' y2='30' stroke='%2325e2cd' stroke-width='1.5'/%3E%3Cline x1='2' y1='16' x2='10' y2='16' stroke='%2325e2cd' stroke-width='1.5'/%3E%3Cline x1='22' y1='16' x2='30' y2='16' stroke='%2325e2cd' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%2325e2cd'/%3E%3C/svg%3E") 16 16, crosshair;
+    }
+  }
+  
+  html, body {
+    @apply font-mono antialiased bg-mgs-bg text-mgs-green uppercase;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: 
+      radial-gradient(ellipse at 50% 50%, rgba(37, 226, 205, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 80%, rgba(19, 88, 80, 0.08) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 20%, rgba(19, 88, 80, 0.08) 0%, transparent 40%),
+      #0d1a0d;
+  }
+  body {
+    @apply flex items-center justify-center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: inset 0 0 150px rgba(37, 226, 205, 0.03);
+  }
+  
+  /* Prevent zoom on input focus for iOS - use 16px minimum */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  @media (min-width: 640px) {
+    input, select, textarea {
+      font-size: inherit !important;
+    }
+  }
+  
+  /* Mobile touch-friendly sizing */
+  @media (max-width: 480px) {
+    button, [role="button"], .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+}
+
+@layer utilities {
+  .text-mgs-green { color: var(--color-mgs-green); }
+  .bg-mgs-green { background-color: var(--color-mgs-green); }
+  .border-mgs-green { border-color: var(--color-mgs-green); }
+  
+  .text-mgs-dim { color: var(--color-mgs-dim); }
+  .bg-mgs-dim { background-color: var(--color-mgs-dim); }
+  .border-mgs-dim { border-color: var(--color-mgs-dim); }
+  
+  .text-mgs-alert { color: var(--color-mgs-alert); }
+  .bg-mgs-alert { background-color: var(--color-mgs-alert); }
+  .border-mgs-alert { border-color: var(--color-mgs-alert); }
+
+  .scanlines {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+  }
+}
+
+/* Cyberpunk Glitch Keyframes - Subtle to prevent text clipping */
+@keyframes glitch {
+  0% {
+    text-shadow: 0 0 0 transparent;
+  }
+  2% {
+    text-shadow: -1px 0 #ff0040, 1px 0 #00ffff;
+  }
+  4% {
+    text-shadow: 1px 0 #ff0040, -1px 0 #00ffff;
+  }
+  6% {
+    text-shadow: 0 0 0 transparent;
+  }
+  8% {
+    text-shadow: -1px 0 #ff0040, 1px 0 #00ffff;
+  }
+  10% {
+    text-shadow: 0 0 0 transparent;
+  }
+  100% {
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes glitch-box {
+  0% {
+    box-shadow: 0 0 0 transparent;
+    transform: translate(0);
+  }
+  2% {
+    box-shadow: -3px 0 0 #ff0040, 3px 0 0 #00ffff;
+    transform: translate(1px, 0);
+  }
+  4% {
+    box-shadow: 3px 0 0 #ff0040, -3px 0 0 #00ffff;
+    transform: translate(-1px, 0);
+  }
+  6% {
+    box-shadow: 0 0 0 transparent;
+    transform: translate(0);
+  }
+  8% {
+    box-shadow: -2px 0 0 #ff0040, 2px 0 0 #00ffff;
+    transform: translate(1px, -1px);
+  }
+  10% {
+    box-shadow: 0 0 0 transparent;
+    transform: translate(0);
+  }
+  100% {
+    box-shadow: 0 0 0 transparent;
+    transform: translate(0);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  3% { opacity: 0.9; }
+  6% { opacity: 1; }
+  7% { opacity: 0.85; }
+  9% { opacity: 1; }
+  12% { opacity: 0.92; }
+  20% { opacity: 1; }
+  25% { opacity: 0.88; }
+  30% { opacity: 1; }
+}
+
+@keyframes cyber-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--color-mgs-green),
+                0 0 10px var(--color-mgs-green),
+                0 0 20px var(--color-mgs-green),
+                0 0 40px var(--color-mgs-dim);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--color-mgs-green),
+                0 0 20px var(--color-mgs-green),
+                0 0 40px var(--color-mgs-green),
+                0 0 80px var(--color-mgs-dim);
+  }
+}
+
+@keyframes text-glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 5px var(--color-mgs-green),
+                 0 0 10px var(--color-mgs-green),
+                 0 0 20px var(--color-mgs-dim);
+  }
+  50% {
+    text-shadow: 0 0 10px var(--color-mgs-green),
+                 0 0 20px var(--color-mgs-green),
+                 0 0 40px var(--color-mgs-dim);
+  }
+}
+
+@keyframes scan-line {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+/* Cyberpunk Hover Effects */
+button, 
+a, 
+input, 
+[role="button"],
+.cyber-hover {
+  position: relative;
+  transition: all 0.15s ease-out;
+}
+
+button:hover,
+a:hover,
+[role="button"]:hover,
+.cyber-hover:hover {
+  animation: glitch 0.5s ease-in-out infinite, flicker 2s linear infinite;
+  text-shadow: 0 0 10px var(--color-mgs-green),
+               0 0 20px var(--color-mgs-green),
+               0 0 40px var(--color-mgs-dim),
+               -2px 0 #ff0040,
+               2px 0 #00ffff;
+  filter: brightness(1.2);
+}
+
+button:hover,
+[role="button"]:hover {
+  animation: glitch-box 0.5s ease-in-out infinite, flicker 2s linear infinite;
+  box-shadow: 0 0 10px var(--color-mgs-green),
+              0 0 20px var(--color-mgs-green),
+              0 0 40px var(--color-mgs-dim),
+              inset 0 0 10px rgba(37, 226, 205, 0.1);
+  border-color: var(--color-mgs-green) !important;
+}
+
+input:hover,
+input:focus {
+  box-shadow: 0 0 10px var(--color-mgs-green),
+              0 0 20px var(--color-mgs-green),
+              0 0 40px var(--color-mgs-dim);
+  border-color: var(--color-mgs-green) !important;
+  animation: cyber-glow-pulse 1.5s ease-in-out infinite;
+}
+
+/* Image/Avatar Hover with Scan Effect */
+img:hover,
+.cyber-image:hover {
+  filter: brightness(1.3) contrast(1.1);
+  box-shadow: 0 0 15px var(--color-mgs-green),
+              0 0 30px var(--color-mgs-green),
+              0 0 60px var(--color-mgs-dim);
+  animation: glitch-box 0.4s ease-in-out infinite;
+}
+
+img::after,
+.cyber-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(transparent, var(--color-mgs-green), transparent);
+  opacity: 0;
+  animation: none;
+}
+
+img:hover::after,
+.cyber-image:hover::after {
+  opacity: 0.5;
+  animation: scan-line 1s linear infinite;
+}
+
+/* Border Glow on Hover for Containers */
+div[class*="border"]:hover {
+  box-shadow: 0 0 5px var(--color-mgs-dim),
+              0 0 10px var(--color-mgs-dim);
+  transition: box-shadow 0.2s ease-out;
+}
+
+/* Slider/Range Hover */
+input[type="range"]:hover {
+  filter: brightness(1.3);
+}
+
+/* Text Glow Class */
+.cyber-text-glow:hover {
+  animation: text-glow-pulse 1s ease-in-out infinite, glitch 0.5s ease-in-out infinite;
+}
+
+/* SVG Icon Hover */
+svg:hover {
+  filter: drop-shadow(0 0 5px var(--color-mgs-green)) 
+          drop-shadow(0 0 10px var(--color-mgs-green))
+          brightness(1.3);
+  transition: filter 0.15s ease-out;
+}
+
+/* Intense Glitch Effect for Special Elements */
+.glitch-intense:hover {
+  animation: glitch 0.15s ease-in-out infinite;
+  text-shadow: 0 0 10px var(--color-mgs-green),
+               0 0 30px var(--color-mgs-green),
+               0 0 60px var(--color-mgs-dim),
+               -3px 0 #ff0040,
+               3px 0 #00ffff;
+}
+
+/* Chromatic Aberration on Container Hover */
+.cyber-container:hover {
+  box-shadow: -2px 0 0 rgba(255, 0, 64, 0.3),
+              2px 0 0 rgba(0, 255, 255, 0.3),
+              0 0 20px var(--color-mgs-green);
+}
+
+/* Scan Line Overlay Effect */
+.cyber-scan::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    transparent 0%,
+    rgba(37, 226, 205, 0.03) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cyber-scan:hover::before {
+  opacity: 1;
+  animation: scan-line 2s linear infinite;
+}
+
+/* Global Text Hover - All Letters Glow and Glitch */
+span:hover,
+p:hover,
+h1:hover,
+h2:hover,
+h3:hover,
+h4:hover,
+h5:hover,
+h6:hover,
+label:hover,
+.cyber-text:hover {
+  animation: flicker 1.5s linear infinite;
+  text-shadow: 0 0 8px var(--color-mgs-green),
+               0 0 15px var(--color-mgs-green),
+               0 0 30px var(--color-mgs-dim);
+  filter: brightness(1.3);
+  cursor: default;
+}
+
+/* Make all text elements transition smoothly */
+span, p, h1, h2, h3, h4, h5, h6, label, div {
+  transition: all 0.1s ease-out;
+}
+
+/* Individual letter hover effect */
+.letter-hover:hover {
+  animation: glitch 0.15s ease-in-out infinite;
+  text-shadow: 0 0 10px var(--color-mgs-green),
+               0 0 20px var(--color-mgs-green),
+               0 0 40px var(--color-mgs-dim),
+               -3px 0 #ff0040,
+               3px 0 #00ffff;
+  color: var(--color-mgs-green) !important;
+  transform: scale(1.1);
+  display: inline-block;
+}
+
+/* Button Active/Click State - Satisfying feedback */
+button:active,
+[role="button"]:active {
+  transform: scale(0.96) !important;
+  filter: brightness(0.9);
+  transition: transform 0.05s ease-out, filter 0.05s ease-out;
+}
+
+/* Scanning Pulse Animation */
+@keyframes scan-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--color-mgs-green),
+                0 0 10px var(--color-mgs-green);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 20px var(--color-mgs-green),
+                0 0 40px var(--color-mgs-green),
+                0 0 60px var(--color-mgs-dim);
+    opacity: 1;
+  }
+}
+
+.scanning {
+  animation: scan-pulse 1s ease-in-out infinite;
+}
+
+/* Enhanced Input Focus */
+input:focus {
+  outline: none;
+  box-shadow: 0 0 15px var(--color-mgs-green),
+              0 0 30px var(--color-mgs-green),
+              inset 0 0 5px rgba(37, 226, 205, 0.1);
+  border-color: var(--color-mgs-green) !important;
+  background: rgba(37, 226, 205, 0.05) !important;
+}
+
+/* Meter Bar Animation */
+@keyframes meter-fill {
+  from {
+    width: 0;
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Ripple Effect for Buttons */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Status Badge Pulse */
+@keyframes status-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+  }
+}
+
+.status-danger {
+  animation: status-pulse 0.5s ease-in-out infinite;
+  color: var(--color-mgs-alert);
+  border-color: var(--color-mgs-alert);
+}
+
+.status-safe {
+  animation: status-pulse 1s ease-in-out infinite;
+  color: var(--color-mgs-green);
+  border-color: var(--color-mgs-green);
+}
+
+/* Pointer cursor for interactive elements - only on non-touch devices */
+@media (pointer: fine) {
+  button,
+  a,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23fff'/%3E%3Cline x1='16' y1='4' x2='16' y2='10' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='16' y1='22' x2='16' y2='28' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='4' y1='16' x2='10' y2='16' stroke='%23fff' stroke-width='2'/%3E%3Cline x1='22' y1='16' x2='28' y2='16' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer;
+  }
+}
+
+/* Ambient glow animation */
+@keyframes ambient-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 60px rgba(37, 226, 205, 0.05),
+      inset 0 0 60px rgba(37, 226, 205, 0.02);
+  }
+  50% {
+    box-shadow: 
+      0 0 100px rgba(37, 226, 205, 0.08),
+      inset 0 0 80px rgba(37, 226, 205, 0.03);
+  }
+}
+
+.ambient-glow {
+  animation: ambient-pulse 4s ease-in-out infinite;
+}
+
+/* Corner glow accents */
+.cyber-container::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(37, 226, 205, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 100% 0%, rgba(37, 226, 205, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 0% 100%, rgba(37, 226, 205, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 100% 100%, rgba(37, 226, 205, 0.15) 0%, transparent 25%);
+  pointer-events: none;
+  z-index: -1;
+  animation: ambient-pulse 4s ease-in-out infinite;
+}
+
+/* Smooth carousel swiping */
+.embla {
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  isolation: isolate;
+  position: relative;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-x;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.embla__slide {
+  flex: 0 0 auto;
+  min-width: 0;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Prevent text selection during swipe on touch devices */
+@media (pointer: coarse) {
+  .embla {
+    cursor: grab;
+  }
+  
+  .embla:active {
+    cursor: grabbing;
+  }
+  
+  .embla__container {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  
+  .embla__slide {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-x;
+  }
+}
+
+/* Hardware acceleration for smooth animations */
+.embla__container,
+.embla__slide {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
